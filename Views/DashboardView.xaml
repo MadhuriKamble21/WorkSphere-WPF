@@ -1,0 +1,116 @@
+﻿<Window x:Class="WorkSphere.Desktop.Views.DashboardView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Dashboard"
+        Height="600"
+        Width="1000"
+        WindowStartupLocation="CenterScreen"
+        Background="#F5F6FA">
+
+    <Grid>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="220"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Sidebar -->
+        <Border Background="#2F3542"
+                Grid.Column="0">
+
+            <StackPanel Margin="20">
+
+                <TextBlock Text="WorkSphere"
+                           Foreground="White"
+                           FontSize="24"
+                           FontWeight="Bold"
+                           Margin="0,0,0,30"/>
+
+                <Button Content="Dashboard"
+                        Height="45"
+                        Margin="0,10"
+                        Background="#57606F"
+                        Foreground="White"/>
+
+                <Button Content="Employees"
+                        Height="45"
+                        Margin="0,10"
+                        Background="#57606F"
+                        Foreground="White"
+                        Click="EmployeesButton_Click"/>
+
+                <Button Content="Departments"
+                        Height="45"
+                        Margin="0,10"
+                        Background="#57606F"
+                        Foreground="White"/>
+
+            </StackPanel>
+
+        </Border>
+
+        <!-- Main Content -->
+        <Grid Grid.Column="1"
+              Margin="20">
+
+            <StackPanel>
+
+                <!-- Heading -->
+                <TextBlock Text="Dashboard"
+                           FontSize="30"
+                           FontWeight="Bold"
+                           Margin="0,0,0,20"/>
+
+                <!-- Cards -->
+                <WrapPanel>
+
+                    <!-- Total Employees -->
+                    <Border Width="220"
+                            Height="120"
+                            Background="White"
+                            CornerRadius="10"
+                            Margin="10"
+                            Padding="20">
+
+                        <StackPanel>
+                            <TextBlock Text="Total Employees"
+                                       FontSize="16"
+                                       Foreground="Gray"/>
+
+                            <TextBlock Text="{Binding TotalEmployees}"
+                                       FontSize="32"
+                                       FontWeight="Bold"
+                                       Margin="0,10,0,0"/>
+                        </StackPanel>
+
+                    </Border>
+
+                    <!-- Departments -->
+                    <Border Width="220"
+                            Height="120"
+                            Background="White"
+                            CornerRadius="10"
+                            Margin="10"
+                            Padding="20">
+
+                        <StackPanel>
+                            <TextBlock Text="Departments"
+                                       FontSize="16"
+                                       Foreground="Gray"/>
+
+                            <TextBlock Text="{Binding TotalDepartments}"
+                                       FontSize="32"
+                                       FontWeight="Bold"
+                                       Margin="0,10,0,0"/>
+                        </StackPanel>
+
+                    </Border>
+
+                </WrapPanel>
+
+            </StackPanel>
+
+        </Grid>
+
+    </Grid>
+</Window>
